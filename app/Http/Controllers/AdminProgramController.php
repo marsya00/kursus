@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Program;
 use App\Models\Bundle;
+use App\Models\Cabang;
 
 class AdminProgramController extends Controller
 {
@@ -13,7 +14,7 @@ class AdminProgramController extends Controller
     **/
     public function index()
     {
-        $programs = Program::with('bundles')->latest()->get();
+        $programs = Program::with('bundles', 'cabang')->latest()->get();
         return view('admin.program', compact('programs'));
     }
 
@@ -22,9 +23,10 @@ class AdminProgramController extends Controller
     **/
     public function create()
     {
-        // Pass all bundles to the view so user can select
+        // Pass all bundles and cabangs to the view so user can select
         $bundles = Bundle::all();
-        return view('admin.buatprogram', compact('bundles'));
+        $cabangs = Cabang::all();
+        return view('admin.buatprogram', compact('bundles', 'cabangs'));
     }
 
     /**
@@ -37,6 +39,7 @@ class AdminProgramController extends Controller
             'jadwal_hari' => 'required|string|max:255',
             'harga_registrasi' => 'required|numeric|min:0',
             'harga_langganan_bulanan' => 'required|numeric|min:0',
+            'cabang_id' => 'required|exists:cabangs,id',
             'bundle_harga.*' => 'nullable|numeric|min:0', // harga bundle per program
         ]);
 
@@ -63,7 +66,8 @@ class AdminProgramController extends Controller
     {
         $program = Program::with('bundles')->findOrFail($id);
         $bundles = Bundle::all();
-        return view('admin.editprogram', compact('program', 'bundles'));
+        $cabangs = Cabang::all();
+        return view('admin.editprogram', compact('program', 'bundles', 'cabangs'));
     }
 
     /**
@@ -78,6 +82,7 @@ class AdminProgramController extends Controller
             'jadwal_hari' => 'required|string|max:255',
             'harga_registrasi' => 'required|numeric|min:0',
             'harga_langganan_bulanan' => 'required|numeric|min:0',
+            'cabang_id' => 'required|exists:cabangs,id',
             'bundle_harga.*' => 'nullable|numeric|min:0',
         ]);
 

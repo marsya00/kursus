@@ -26,6 +26,50 @@
     <img src="galeri1.jpeg" alt="Kegiatan 6" class="rounded-lg w-full h-64 object-cover" />
   </div>
 </section>
+<!-- ========== TESTIMONI ========== -->
+<section class="bg-gray-50 px-10 md:px-20 py-16">
+  <div class="text-center mb-12">
+    <h2 class="text-3xl font-bold text-gray-800">Apa Kata Mereka?</h2>
+    <p class="text-gray-600 mt-3 text-base max-w-2xl mx-auto">
+      Cerita nyata dari peserta yang telah merasakan pengalaman belajar di Kampung Inggris Pontianak.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
+    <!-- Testimoni 1 -->
+    <div class="bg-white border border-red-100 rounded-2xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-1 duration-300 p-6 max-w-sm text-center">
+      <p class="text-gray-700 italic mb-6">
+        “Belajarnya seru banget! Gurunya sabar dan metode pengajarannya bikin cepat paham. Sekarang aku jauh lebih percaya diri ngomong bahasa Inggris.”
+      </p>
+      <div class="mt-auto">
+        <h4 class="font-semibold text-gray-800">Marsya Putri</h4>
+        <p class="text-sm text-gray-500">Mahasiswa</p>
+      </div>
+    </div>
+
+    <!-- Testimoni 2 -->
+    <div class="bg-white border border-red-100 rounded-2xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-1 duration-300 p-6 max-w-sm text-center">
+      <p class="text-gray-700 italic mb-6">
+        “Suasananya asik banget, banyak teman baru dan kegiatan interaktif yang bikin belajar jadi nggak membosankan!”
+      </p>
+      <div class="mt-auto">
+        <h4 class="font-semibold text-gray-800">Budi Santoso</h4>
+        <p class="text-sm text-gray-500">Karyawan Swasta</p>
+      </div>
+    </div>
+
+    <!-- Testimoni 3 -->
+    <div class="bg-white border border-red-100 rounded-2xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-1 duration-300 p-6 max-w-sm text-center">
+      <p class="text-gray-700 italic mb-6">
+        “Programnya terstruktur, pengajarnya profesional, dan hasilnya terasa banget. Recommended banget buat siapa pun yang mau improve English!”
+      </p>
+      <div class="mt-auto">
+        <h4 class="font-semibold text-gray-800">Rina Dewi</h4>
+        <p class="text-sm text-gray-500">Pelajar SMA</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 @include('partials.cta')
 

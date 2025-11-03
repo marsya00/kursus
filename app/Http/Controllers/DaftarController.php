@@ -6,6 +6,7 @@ use App\Models\CalonMember;
 use Illuminate\Http\Request;
 use App\Models\Member;
 use App\Models\Program;
+use App\Models\Cabang;
 
 
 class DaftarController extends Controller
@@ -13,8 +14,9 @@ class DaftarController extends Controller
     // Tampilkan halaman form pendaftaran
     public function index()
     {
-        $programs = Program::all(); 
-        return view('daftar.index', compact('programs'));
+        $programs = Program::all();
+        $cabangs = Cabang::all();
+        return view('daftar.index', compact('programs', 'cabangs'));
     }
 
     // Simpan data dari form pendaftaran
@@ -26,6 +28,7 @@ class DaftarController extends Controller
         'alamat' => 'required|string',
         'no_hp' => 'required|string',
         'pendidikan' => 'required|string',
+        'cabang_id' => 'required|exists:cabangs,id',
         'program_id' => 'required|exists:programs,id',
         'jam_program' => 'required|string',
         'bukti_transfer' => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',

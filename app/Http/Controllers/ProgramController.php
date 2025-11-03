@@ -12,8 +12,27 @@ class ProgramController extends Controller
      */
     public function index()
     {
-        // Ambil semua data program dari database, urut terbaru dulu
-        $programs = Program::orderBy('created_at', 'desc')->get();
+        // Ambil program dari cabang Podomoro saja, urut berdasarkan urutan khusus, dengan relasi bundles
+        $cabangPodomoro = \App\Models\Cabang::where('nama_cabang', 'Podomoro')->first();
+        if ($cabangPodomoro) {
+            $programs = Program::where('cabang_id', $cabangPodomoro->id)
+                              ->with('bundles')
+                              ->get()
+                              ->sortBy(function ($program) {
+                                  // Urutan khusus: Reguler dulu, lalu Intensive, lalu Online
+                                  $order = [
+                                      'Reguler 2x' => 1,
+                                      'Reguler 3x' => 2,
+                                      'Reguler 5x' => 3,
+                                      'Intensive Morning Class' => 4,
+                                      'Intensive Full-day Class' => 5,
+                                      'Online Class' => 6,
+                                  ];
+                                  return $order[$program->nama] ?? 999;
+                              });
+        } else {
+            $programs = collect(); // Jika cabang tidak ditemukan, return empty collection
+        }
 
         // Kirim data ke view resources/views/program.blade.php
         return view('program', compact('programs'));

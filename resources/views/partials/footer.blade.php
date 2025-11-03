@@ -29,24 +29,28 @@
         <li><a href="#" class="hover:underline hover:text-red-500">Reguler Class</a></li>
         <li><a href="#" class="hover:underline hover:text-red-500">Intensive Class</a></li>
         <li><a href="#" class="hover:underline hover:text-red-500">Saturday Class</a></li>
+        <li><a href="#" class="hover:underline hover:text-red-500">Online Class</a></li>
       </ul>
     </div>
 
     <!-- Cabang Kami -->
-    <div class="space-y-3 text-center md:text-left col-span-1">
-      <h4 class="text-lg font-bold text-red-600">Cabang Kami</h4>
-      <ul class="space-y-1">
-        <li>Kampung Inggris Pal 4</li>
-        <li>Kampung Inggris Parit Haji Husin 2</li>
-        <li>Kampung Inggris Sungai Jawi</li>
-      </ul>
-    </div>
+<div class="space-y-3 text-center md:text-left col-span-1">
+  <h4 class="text-lg font-bold text-red-600">Cabang Kami</h4>
+  <ul class="space-y-1">
+    <li>Pal 4</li>
+    <li>Podomoro</li>
+    <li>Tanray 2</li>
+    <li>Cendana (Pal 6)</li>
+    <li>Paris 2</li>
+    <li>Ampera</li>
+  </ul>
+</div>
+
 
     <!-- Kontak & Sosial Media -->
     <div class="space-y-3 text-center md:text-left col-span-1">
       <h4 class="text-lg font-bold text-red-600">Kontak Kami</h4>
       <p><strong>Email:</strong> <a href="mailto:kampunginggris@gmail.com" class="underline hover:text-red-500">kampunginggris@gmail.com</a></p>
-      <p><strong>WhatsApp:</strong> <a href="https://wa.me/6285389848757" target="_blank" class="underline hover:text-red-500"><br>(+62) 853-8984-8757</a></p>
       <p><strong>Jam Operasional:</strong><br>Senin - Jumat: 08.00 - 20.00</p>
 
       <div class="mt-4">

@@ -114,38 +114,89 @@
   </div>
 </section>
 
+<!-- ========== DAFTAR PROGRAM DINAMIS (KOTAK SERAGAM) ========== -->
+<section class="bg-gray-50 text-primary px-6 md:px-20 py-16 space-y-20">
 
-<!-- ========== DAFTAR PROGRAM DINAMIS ========== -->
-<section class="bg-gray-50 text-primary px-6 md:px-20 py-16">
-  <div class="text-center mb-12">
-    <h2 class="text-3xl font-bold text-gray-800">Program Kami</h2>
-    <p class="text-gray-600 mt-3 text-base">Temukan program yang sesuai dengan kebutuhan belajar Anda</p>
+  <!-- ====== REGULER ====== -->
+  <div>
+    <div class="text-center mb-8">
+      <h2 class="text-2xl font-bold text-gray-800">Reguler Class</h2>
+      <p class="text-gray-600 mt-2">Program belajar reguler yang fleksibel sesuai kebutuhanmu</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      @php
+        $regulerPrograms = $programs->filter(fn($program) => str_contains($program->nama, 'Reguler'));
+      @endphp
+
+      @forelse ($regulerPrograms as $program)
+        @include('components.program-card', ['program' => $program])
+      @empty
+        <p class="col-span-full text-center text-gray-500">Belum ada program reguler yang tersedia saat ini.</p>
+      @endforelse
+    </div>
   </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-    @forelse ($programs as $program)
-      <div class="relative bg-gradient-to-b from-white to-red-50 border border-red-100 rounded-2xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-1 duration-300 overflow-hidden">
-        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-red-600 via-red-400 to-yellow-400"></div>
-        <div class="p-6 flex flex-col justify-between h-full">
-          <div>
-            <h3 class="text-xl font-semibold text-gray-800 mb-3">{{ $program->nama }}</h3>
-            <div class="text-sm text-gray-700 space-y-2">
-              <p>
-                <span class="font-medium text-red-700"><strong>Biaya Registrasi: </strong></span><br>
-                <span class="text-gray-800">Rp {{ number_format($program->harga_registrasi, 0, ',', '.') }}</span>
-              </p>
-              <p>
-                <span class="font-medium text-red-700"><strong>Langganan Bulanan: </strong></span><br>
-                <span class="text-gray-800">Rp {{ number_format($program->harga_langganan_bulanan, 0, ',', '.') }}</span>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    @empty
-      <p class="col-span-full text-center text-gray-500 text-lg">Belum ada program yang tersedia saat ini.</p>
-    @endforelse
+  <!-- ====== INTENSIVE ====== -->
+  <div>
+    <div class="text-center mb-8">
+      <h2 class="text-2xl font-bold text-gray-800">Intensive Class</h2>
+      <p class="text-gray-600 mt-2">Program intensif untuk hasil maksimal dalam waktu singkat</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      @php
+        $intensivePrograms = $programs->filter(fn($program) => str_contains($program->nama, 'Intensive'));
+      @endphp
+
+      @forelse ($intensivePrograms as $program)
+        @include('components.program-card', ['program' => $program])
+      @empty
+        <p class="col-span-full text-center text-gray-500">Belum ada program intensive yang tersedia saat ini.</p>
+      @endforelse
+    </div>
   </div>
+
+  <!-- ====== SATURDAY ====== -->
+  <div>
+    <div class="text-center mb-8">
+      <h2 class="text-2xl font-bold text-gray-800">Saturday Class</h2>
+      <p class="text-gray-600 mt-2">Khusus untuk kamu yang hanya bisa belajar di hari Sabtu</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      @php
+        $saturdayPrograms = $programs->filter(fn($program) => str_contains($program->nama, 'Saturday'));
+      @endphp
+
+      @forelse ($saturdayPrograms as $program)
+        @include('components.program-card', ['program' => $program])
+      @empty
+        <p class="col-span-full text-center text-gray-500">Belum ada program saturday yang tersedia saat ini.</p>
+      @endforelse
+    </div>
+  </div>
+
+  <!-- ====== ONLINE ====== -->
+  <div>
+    <div class="text-center mb-8">
+      <h2 class="text-2xl font-bold text-gray-800">Online Class</h2>
+      <p class="text-gray-600 mt-2">Belajar dari mana saja dengan fleksibilitas penuh</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      @php
+        $onlinePrograms = $programs->filter(fn($program) => str_contains($program->nama, 'Online'));
+      @endphp
+
+      @forelse ($onlinePrograms as $program)
+        @include('components.program-card', ['program' => $program])
+      @empty
+        <p class="col-span-full text-center text-gray-500">Belum ada program online yang tersedia saat ini.</p>
+      @endforelse
+    </div>
+  </div>
+
 </section>
 
 

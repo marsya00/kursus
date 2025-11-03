@@ -16,19 +16,19 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Admin 1',
             'email' => 'admin1@example.com',
-            'password' => Hash::make('password123'),
+            'password' => Hash::make('admin123'),
         ]);
 
         User::create([
             'name' => 'Admin 2',
             'email' => 'admin2@example.com',
-            'password' => Hash::make('password123'),
+            'password' => Hash::make('admin123'),
         ]);
 
         User::create([
             'name' => 'Admin 3',
             'email' => 'admin3@example.com',
-            'password' => Hash::make('password123'),
+            'password' => Hash::make('admin123'),
         ]);
 
     }

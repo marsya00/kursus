@@ -49,16 +49,33 @@
         {{-- BAGIAN YANG DIPERBAIKI (START) --}}
         {{-- ====================================================== --}}
 
+        {{-- Cabang --}}
+        <div class="mb-4">
+            <label for="cabang_id" class="block font-semibold mb-1">Pilih Cabang</label>
+            <select id="cabang_id" name="cabang_id" class="w-full border rounded px-3 py-2" required>
+                <option value="" disabled selected>-- Pilih Cabang --</option>
+                {{-- Loop data cabang dari controller --}}
+                @foreach($cabangs as $cabang)
+                    <option
+                        value="{{ $cabang->id }}"
+                        {{ old('cabang_id') == $cabang->id ? 'selected' : '' }}>
+                        {{ $cabang->nama_cabang }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
         {{-- Program --}}
         <div class="mb-4">
             <label for="program_id" class="block font-semibold mb-1">Pilih Program</label>
             <select id="program_id" name="program_id" class="w-full border rounded px-3 py-2" required>
-                <option value="" disabled selected>-- Pilih Program Kursus --</option>
+                <option value="" disabled selected>-- Pilih Cabang Dulu --</option>
                 {{-- Loop data program dari controller --}}
                 @foreach($programs as $program)
-                    <option 
-                        value="{{ $program->id }}" 
+                    <option
+                        value="{{ $program->id }}"
                         data-jadwal="{{ $program->jadwal_hari }}" {{-- Tambah data-attribute untuk jadwal --}}
+                        data-cabang="{{ $program->cabang_id }}"
                         {{ old('program_id') == $program->id ? 'selected' : '' }}>
                         {{ $program->nama }}
                     </option>
@@ -107,6 +124,7 @@
 {{-- SCRIPT BARU YANG LEBIH DINAMIS --}}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    const cabangSelect = document.getElementById('cabang_id');
     const programSelect = document.getElementById('program_id');
     const jamSelect = document.getElementById('jam_program');
 
@@ -119,28 +137,66 @@ document.addEventListener('DOMContentLoaded', function() {
         <option value="15:00 - 16:30">15:00 - 16:30</option>
     `;
 
-    function updateJamOptions() {
-        // Ambil jadwal dari atribut data-jadwal
-        const selectedOption = programSelect.options[programSelect.selectedIndex];
-        const jadwal = selectedOption.getAttribute('data-jadwal');
+    function filterPrograms() {
+        const selectedCabangId = cabangSelect.value;
+        const programOptions = programSelect.querySelectorAll('option');
 
-        // Logika untuk mengubah opsi jam berdasarkan jadwal dari database
-        if (jadwal === 'Intensive Morning') {
-            jamSelect.innerHTML = '<option value="08:00 - 11:30" selected>08:00 - 11:30</option>';
-        } else if (jadwal === 'Saturday') { // Sesuaikan dengan nilai di database Anda
-            jamSelect.innerHTML = '<option value="08:00 - 16:30" selected>08:00 - 16:30</option>';
+        // Reset program select
+        programSelect.innerHTML = '<option value="" disabled selected>-- Pilih Program Kursus --</option>';
+
+        // Filter dan tampilkan program berdasarkan cabang yang dipilih
+        programOptions.forEach(option => {
+            if (option.value && option.getAttribute('data-cabang') === selectedCabangId) {
+                programSelect.appendChild(option.cloneNode(true));
+            }
+        });
+
+        // Reset jam select
+        jamSelect.innerHTML = '<option value="" disabled selected>-- Pilih Program Dulu --</option>';
+    }
+
+    function updateJamOptions() {
+        // Ambil nama program dari selected option
+        const selectedOption = programSelect.options[programSelect.selectedIndex];
+        const programName = selectedOption ? selectedOption.textContent.trim() : null;
+
+        // Logika untuk mengubah opsi jam berdasarkan nama program
+        if (programName === 'Intensive Morning Class') {
+            jamSelect.innerHTML = '<option value="08:30 - 11:45" selected>08:30 - 11:45</option>';
+        } else if (programName === 'Intensive Full-day Class') {
+            jamSelect.innerHTML = '<option value="08:30 - 15:30" selected>08:30 - 15:30</option>';
+        } else if (programName === 'Saturday Class') {
+            jamSelect.innerHTML = `
+                <option value="" disabled selected>-- Pilih Jam --</option>
+                <option value="09:30 - 11:30">09:30 - 11:30</option>
+                <option value="13:00 - 15:00">13:00 - 15:00</option>
+            `;
+        } else if (programName === 'Saturday Full-day Class') {
+            jamSelect.innerHTML = '<option value="09:30 - 15:00" selected>09:30 - 15:00</option>';
+        } else if (programName === 'Online Class') {
+            jamSelect.innerHTML = `
+                <option value="" disabled selected>-- Pilih Jam --</option>
+                <option value="16:30 - 17:30">16:30 - 17:30</option>
+                <option value="19:30 - 20:30">19:30 - 20:30</option>
+            `;
         } else {
             jamSelect.innerHTML = defaultJamOptions;
         }
     }
 
-    // Panggil fungsi saat halaman pertama kali dimuat (jika ada old value)
-    if (programSelect.value) {
-        updateJamOptions();
-    }
+    // Panggil fungsi saat cabang berubah
+    cabangSelect.addEventListener('change', filterPrograms);
 
     // Panggil fungsi setiap kali pilihan program berubah
     programSelect.addEventListener('change', updateJamOptions);
+
+    // Panggil fungsi saat halaman pertama kali dimuat (jika ada old value)
+    if (cabangSelect.value) {
+        filterPrograms();
+        if (programSelect.value) {
+            updateJamOptions();
+        }
+    }
 });
 </script>
 

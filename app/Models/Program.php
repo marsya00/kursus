@@ -11,7 +11,14 @@ class Program extends Model
         'jadwal_hari',
         'harga_registrasi',
         'harga_langganan_bulanan',
+        'cabang_id',
     ];
+
+    // relasi ke cabang
+    public function cabang()
+    {
+        return $this->belongsTo(Cabang::class);
+    }
 
     // relasi ke bundles lewat pivot
     public function bundles()

@@ -50,9 +50,26 @@
             <!-- Harga Langganan Bulanan -->
             <div class="mb-4">
                 <label for="harga_langganan_bulanan" class="block text-sm font-semibold mb-2">Harga Langganan Bulanan</label>
-                <input type="number" name="harga_langganan_bulanan" id="harga_langganan_bulanan" value="{{ old('harga_langganan_bulanan') }}" 
+                <input type="number" name="harga_langganan_bulanan" id="harga_langganan_bulanan" value="{{ old('harga_langganan_bulanan') }}"
                        class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 @error('harga_langganan_bulanan')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <!-- Cabang -->
+            <div class="mb-4">
+                <label for="cabang_id" class="block text-sm font-semibold mb-2">Cabang</label>
+                <select name="cabang_id" id="cabang_id"
+                        class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="">Pilih Cabang</option>
+                    @foreach($cabangs as $cabang)
+                        <option value="{{ $cabang->id }}" {{ old('cabang_id') == $cabang->id ? 'selected' : '' }}>
+                            {{ $cabang->nama_cabang }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('cabang_id')
                     <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                 @enderror
             </div>
